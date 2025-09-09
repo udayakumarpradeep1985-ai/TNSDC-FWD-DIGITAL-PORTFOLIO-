@@ -1,0 +1,88 @@
+Here's a more comprehensive JavaScript code example for a next-gen responsive digital portfolio:
+// DOM Elements
+const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+const navLinkItems = document.querySelectorAll('.nav-links a');
+const projectCards = document.querySelectorAll('.project-card');
+const contactForm = document.querySelector('#contact-form');
+const scrollToTopBtn = document.querySelector('.scroll-to-top');
+
+// Menu Toggle Functionality
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+// Smooth Scrolling for Navigation Links
+navLinkItems.forEach((link) => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const targetId = link.getAttribute('href');
+    const targetSection = document.querySelector(targetId);
+    targetSection.scrollIntoView({ behavior: 'smooth' });
+    navLinks.classList.remove('active');
+  });
+});
+
+// Project Card Hover Effect
+projectCards.forEach((card) => {
+  card.addEventListener('mouseover', () => {
+    card.style.transform = 'translateY(-10px)';
+    card.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
+  });
+  card.addEventListener('mouseout', () => {
+    card.style.transform = 'translateY(0)';
+    card.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.1)';
+  });
+});
+
+// Form Submission Handling
+contactForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.querySelector('#name').value;
+  const email = document.querySelector('#email').value;
+  const message = document.querySelector('#message').value;
+
+  // Form validation and submission logic can be added here
+  console.log(`Name: ${name}, Email: ${email}, Message: ${message}`);
+  contactForm.reset();
+});
+
+// Scroll to Top Button
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 500) {
+    scrollToTopBtn.style.display = 'block';
+  } else {
+    scrollToTopBtn.style.display = 'none';
+  }
+});
+
+scrollToTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Typed.js for Hero Section
+const typed = new Typed('.typed-text', {
+  strings: ['Web Developer', 'UI/UX Designer', 'Freelancer'],
+  typeSpeed: 50,
+  backSpeed: 30,
+  loop: true,
+});
+
+// AOS (Animate on Scroll) Library
+AOS.init({
+  duration: 1000,
+  offset: 200,
+});
+This code includes:
+
+1. *Menu Toggle Functionality*
+2. *Smooth Scrolling*
+3. *Project Card Hover Effect*
+4. *Form Submission Handling*
+5. *Scroll to Top Button*
+6. Typed.js for a typing effect in the hero section
+7. *AOS (Animate on Scroll) Library* for animations on scroll
+
+Make sure to include the necessary libraries (e.g., Typed.js, AOS) and CSS files for the animations and styles to work properly.
+
+This code provides a solid foundation for a next-gen responsive digital portfolio with interactive elements and dynamic behavior.
